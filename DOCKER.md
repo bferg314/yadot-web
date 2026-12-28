@@ -61,7 +61,7 @@ cp .env.example .env
 
 Available environment variables:
 
-- `NEXT_PUBLIC_REFERENCE_DATE` - Optional default reference date (format: YYYY-MM-DD)
+- `NEXT_PUBLIC_REFERENCE_DATE` - Optional default reference date (format: YYYY-MM-DD), used when the browser has no saved date. Read when the container starts
 - `NODE_ENV` - Environment mode (production/development)
 
 ### Docker Compose Configuration

@@ -49,7 +49,7 @@ npm install
 NEXT_PUBLIC_REFERENCE_DATE=2000-01-01  # Example date
 ```
 
-Next.js reads this value when the app is built, so setting it on a running container has no effect.
+The server reads this value when it starts, so for a container set it in the container's environment and restart it.
 
 ### **Running Locally**
 
