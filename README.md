@@ -3,25 +3,29 @@
 
 Yadot-Web is a simple Next.js app that calculates and displays how long you have been alive in days, weeks, and years based on your date of birth. The app auto-updates daily and is fully containerized using Docker for easy deployment.
 
+Live at **<https://yadot.tinyibex.com>**.
+
 ## **Features**
 
 - Displays today's date.
 - Shows how long you have been alive in:
   - Total days
-  - Weeks with partial weeks displayed as decimals
-  - Years with partial years displayed as days
+  - Weeks, with the leftover days after the point (`2,450.3` is 2,450 weeks and 3 days)
+  - Years, with the leftover days after the point
 - Supports leap years.
 - Responsive design using Tailwind CSS.
-- Hover over any of the "You have been alive for" section to reveal the date of birth.
+- Click the days, weeks or years to open a dot chart of the time lived and the time remaining.
+- Enter your own date of birth on the first visit, and change it from the menu in the top-right corner. It is saved in a cookie in your browser for a year.
+- Set the life expectancy the charts use from the same menu (default 80 years).
 - Built for `amd64` and `arm64` architectures.
 
 ## **Getting Started**
 
 ### **Prerequisites**
 
-- Node.js (version 18 or higher)
-- Docker (with Docker Buildx enabled)
-- Docker Hub account (username: `bferg314`)
+- Node.js (version 20.9 or higher)
+- Docker (optional, with Docker Buildx enabled, to build images yourself)
+- Docker Hub account (only to publish images)
 - Unraid server (optional, for deployment)
 
 ### **Installation**
@@ -39,11 +43,13 @@ cd yadot-web
 npm install
 ```
 
-3. Create a `.env.local` file in the project root and add your date of birth as an environment variable:
+3. Optional: set a fallback date of birth in a `.env.local` file in the project root. It is used only when the browser has no saved date. Without it, the app asks for one.
 
 ```bash
-NEXT_PUBLIC_REFERENCE_DATE=1979-09-11  # Example date
+NEXT_PUBLIC_REFERENCE_DATE=2000-01-01  # Example date
 ```
+
+Next.js reads this value when the app is built, so setting it on a running container has no effect.
 
 ### **Running Locally**
 
@@ -57,7 +63,7 @@ Visit `http://localhost:3000` to view the app in your browser.
 
 ### **Building the Docker Image**
 
-Docker images are automatically built and published via GitHub Actions when changes are pushed to `main`. Images are tagged with semantic versions and pushed to Docker Hub.
+Each push to `main` runs semantic-release (`release.yml`). When the commits call for a new version (`feat`, `fix` or a breaking change), it creates the release and then runs `docker.yml`, which builds the images and pushes them to Docker Hub. Other pushes build no image. `docker.yml` can also be run by hand, and runs when a `v*` tag is pushed.
 
 **Automated builds include:**
 - `bferg314/yadot-web:latest` - Always the newest release
@@ -102,7 +108,7 @@ Your app will be available at `http://<Unraid-IP>:3000`.
 ## **Development Notes**
 
 - The app automatically refreshes daily using `setInterval` to check for the date every 10 minutes.
-- Error handling is built in for cases where the date of birth (`NEXT_PUBLIC_REFERENCE_DATE`) is not set.
+- If there is no saved date and no `NEXT_PUBLIC_REFERENCE_DATE`, the app asks for a date of birth.
 - Semantic HTML and ARIA labels are used to improve accessibility.
 - Supports localization (default: English). You can change the locale by importing a different `dayjs` locale.
 
