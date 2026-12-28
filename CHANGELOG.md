@@ -1,3 +1,10 @@
+## [1.0.4](https://github.com/bferg314/yadot-web/compare/v1.0.3...v1.0.4) (2026-12-28)
+
+
+### Bug Fixes
+
+* save dates over plain http and read the reference date at run time ([9840baa](https://github.com/bferg314/yadot-web/commit/9840baa47bcb0655d8ae0d7f227849eb5a2c6ff1))
+
 ## [1.0.3](https://github.com/bferg314/yadot-web/compare/v1.0.2...v1.0.3) (2026-11-24)
 
 
