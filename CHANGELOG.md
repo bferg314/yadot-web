@@ -1,3 +1,10 @@
+## [1.0.5](https://github.com/bferg314/yadot-web/compare/v1.0.4...v1.0.5) (2026-12-28)
+
+
+### Bug Fixes
+
+* replace the default favicon with a dot chart icon ([2ddcc82](https://github.com/bferg314/yadot-web/commit/2ddcc8290ac9fae130e456b9bdf548ddfd6915b5))
+
 ## [1.0.4](https://github.com/bferg314/yadot-web/compare/v1.0.3...v1.0.4) (2026-12-28)
 
 
